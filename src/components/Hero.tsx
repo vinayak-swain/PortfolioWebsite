@@ -43,6 +43,10 @@ export const Hero: React.FC = () => {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}
           className="text-lg md:text-2xl font-mono text-gray-300 uppercase tracking-widest max-w-2xl mb-10"
+          style={{ 
+            textShadow: '-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 3px 3px 5px rgba(0,0,0,0.8)',
+            WebkitTextStroke: '1px black'
+          }}
         >
           {PERSONAL_INFO.subtitle}
         </motion.p>
