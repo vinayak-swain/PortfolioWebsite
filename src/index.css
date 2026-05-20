@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* 
+  MANUAL FONT SETUP:
+  1. Upload your .ttf/.otf/.woff2 file to /public/fonts/
+  2. Update the src url below to match your filename
+  3. The --font-gta variable in @theme will use this font
+*/
+@font-face {
+  font-family: 'Pricedown';
+  src: url('/fonts/pricedown.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-gta: "Pricedown", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Hide default cursor for custom cursor implementation */
+  * {
+    cursor: none !important;
+  }
+
+  body {
+    @apply bg-black text-white antialiased selection:bg-[#E87DC0] selection:text-black font-sans;
+  }
+
+  h1, h2, h3, h4, .font-gta {
+    @apply font-gta uppercase transition-all duration-300;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    /* Default stroke for white/colored text */
+    -webkit-text-stroke: 1px black;
+  }
+
+  button.font-gta, a.font-gta, .btn-gta {
+    letter-spacing: 0.08em !important;
+  }
+
+  /* Mission Passed Style - White/Colored Text */
+  :is(h1, h2, h3, h4, .font-gta):not(.text-black) {
+    text-shadow: 
+      2px 2px 0px #000,
+      -1px -1px 0px #000,
+      1px -1px 0px #000,
+      -1px 1px 0px #000,
+      1px 1px 0px #000;
+  }
+
+  :is(h1, h2, h3, h4, .font-gta):not(.text-black):hover {
+    text-shadow: 
+      0 0 15px rgba(232, 125, 192, 0.6),
+      4px 4px 0px #000,
+      -1px -1px 0px #000,
+      1px -1px 0px #000,
+      -1px 1px 0px #000,
+      1px 1px 0px #000;
+    transform: translateY(-2px);
+  }
+
+  /* Style for black-text elements (e.g. buttons, or elements that become black on hover) */
+  .text-black, .hover\:text-black:hover, .group:hover .group-hover\:text-black {
+    -webkit-text-stroke: 0px !important;
+    text-stroke: 0px !important;
+    text-shadow: none !important;
+    color: black !important;
+    letter-spacing: 0.1em !important; /* Extra spacing for black text to prevent letter merging */
+  }
+
+  /* Special handling for large headings */
+  :is(h1, h2):not(.text-black) {
+    -webkit-text-stroke: 2px black;
+    text-shadow: 
+      6px 6px 0 #000,
+      -2px -2px 0 #000,  
+      2px -2px 0 #000,
+      -2px 2px 0 #000,
+      2px 2px 0 #000;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+  }
+
+  :is(h1, h2):not(.text-black):hover {
+    text-shadow: 
+      0 0 25px rgba(232, 125, 192, 0.8),
+      8px 8px 0 #000,
+      -2px -2px 0 #000,  
+      2px -2px 0 #000,
+      -2px 2px 0 #000,
+      2px 2px 0 #000;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-white;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-black;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[#E87DC0] border-2 border-black;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white;
+  }
+}
+
+@layer utilities {
+  .text-shadow-gta {
+    text-shadow: 4px 4px 0px rgba(232, 125, 192, 1);
+  }
+  
+  .text-shadow-white {
+    text-shadow: 4px 4px 0px rgba(255, 255, 255, 1);
+  }
+
+  .bg-grid-white {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Glitch Chromatic Aberration Effect */
+  .glitch-shred {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch-shred::before,
+  .glitch-shred::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    display: none;
+  }
+
+  .glitch-shred:hover::before {
+    display: block;
+    color: #ff00c1;
+    transform: translate(-2px, 0);
+    animation: glitch-anim-1 0.3s infinite linear alternate-reverse;
+    opacity: 0.7;
+  }
+
+  .glitch-shred:hover::after {
+    display: block;
+    color: #00fff9;
+    transform: translate(2px, 0);
+    animation: glitch-anim-2 0.3s infinite linear alternate-reverse;
+    opacity: 0.7;
+  }
+
+  @keyframes glitch-anim-1 {
+    0% { transform: translate(-2px, 0); }
+    100% { transform: translate(2px, 0); }
+  }
+
+  @keyframes glitch-anim-2 {
+    0% { transform: translate(2px, 0); }
+    100% { transform: translate(-2px, 0); }
+  }
+}
